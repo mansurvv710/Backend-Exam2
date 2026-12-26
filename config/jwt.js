@@ -1,0 +1,9 @@
+const getJwtSecret = () => {
+    const secret = process.env.JWT_SECRET;
+    if (!secret || !secret.trim()) {
+        throw new Error("JWT_SECRET is not set");
+    }
+    return secret;
+};
+
+module.exports = { getJwtSecret };
